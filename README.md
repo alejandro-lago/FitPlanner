@@ -4,13 +4,13 @@
 
 > Trabajo de Fin de Grado (TFG) — Aplicación web full-stack para consultar una biblioteca de ejercicios, crear rutinas de entrenamiento y planificarlas a lo largo de la semana.
 
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=springsecurity&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=springsecurity&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=springsecurity&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Licencia](https://img.shields.io/badge/Licencia-GPLv3-blue)
-![Estado](https://img.shields.io/badge/estado-completado-success)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=springsecurity&logoColor=white)
+![Licencia](https://img.shields.io/badge/Licencia-GPLv3-blue?style=for-the-badge&logo=springsecurity&logoColor=white)
+![Estado](https://img.shields.io/badge/estado-completado-success?style=for-the-badge&logo=springsecurity&logoColor=white)
 
 ---
 
