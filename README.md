@@ -406,16 +406,6 @@ El repositorio incluye la documentación académica del proyecto:
 
 ---
 
-## Próximas mejoras
-
-- [ ] Registro de entrenamientos y seguimiento del progreso
-- [ ] Sugerencia de ejercicios aleatorios (el endpoint ya está preparado)
-- [ ] Tests automatizados para controladores y servicios
-- [ ] Paginación y filtros en el listado de rutinas
-- [ ] Refresh tokens y autorización basada en roles
-
----
-
 ## Licencia
 
 Este proyecto está bajo la **GNU General Public License v3.0**. Consulta [LICENSE](LICENSE) para más detalles.
@@ -424,7 +414,7 @@ Este proyecto está bajo la **GNU General Public License v3.0**. Consulta [LICEN
 
 ## Autor
 
-**Alejandro Lago Pereira**
+**Alejandro Lago**
 Trabajo de Fin de Grado — UDAW
 
 - GitHub: [@alejandro-lago](https://github.com/alejandro-lago)
