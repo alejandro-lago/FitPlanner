@@ -1,5 +1,7 @@
 # Proyecto-UDAW · Gestor de Rutinas de Entrenamiento
 
+![Login Section](img/Login.png)
+
 > Trabajo de Fin de Grado (TFG) — Aplicación web full-stack para consultar una biblioteca de ejercicios, crear rutinas de entrenamiento y planificarlas a lo largo de la semana.
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
@@ -51,13 +53,9 @@ Los datos de ejercicios provienen de la API pública [ExerciseDB](https://oss.ex
 - 📱 **Interfaz responsive** — SPA en React + Vite con sistema de diseño propio y rutas protegidas.
 - 🐳 **Despliegue con un comando** — stack de Docker Compose con PostgreSQL, la API y el frontend servido por Nginx.
 
-<!--
-## Capturas de pantalla
+![Planning Section](img/Planning.png)
 
-| Planificador | Rutinas | Ejercicios |
-| --- | --- | --- |
-| ![Planificador](docs/screenshots/planning.png) | ![Rutinas](docs/screenshots/routines.png) | ![Ejercicios](docs/screenshots/exercises.png) |
--->
+![Exercises Section](img/Exercises.png)
 
 ---
 
@@ -430,4 +428,3 @@ Este proyecto está bajo la **GNU General Public License v3.0**. Consulta [LICEN
 Trabajo de Fin de Grado — UDAW
 
 - GitHub: [@alejandro-lago](https://github.com/alejandro-lago)
-- Email: alejandro.lago@proton.me
