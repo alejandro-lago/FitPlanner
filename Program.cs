@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Npgsql;
 using TfgApi.Data;
 using TfgApi.Models;
 using TfgApi.Repositories;
@@ -16,13 +17,30 @@ builder.Services.AddControllers();
 // builder.Services.AddEndpointsApiExplorer();
 // builder.Services.AddSwaggerGen();
 
-// Adds PostgreSQL Database Context with Identity
-builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+// Adds PostgreSQL Database Context with Identity.
+// The password is never stored in source control: it is read from the DB_PASSWORD
+// environment variable (or any other configuration source, such as user secrets).
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("Connection string 'Default' is not configured.");
+
+var dbPassword = builder.Configuration["DB_PASSWORD"];
+if (!string.IsNullOrWhiteSpace(dbPassword))
+{
+    connectionString = new NpgsqlConnectionStringBuilder(connectionString)
+    {
+        Password = dbPassword
+    }.ConnectionString;
+}
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
 //  I register my services so ASP.NET can inject them into the controllers
 //  AddHttpClient creates a HttpClient and inject it into the services
 //  AddScoped creates one instance per HTTP request
-builder.Services.AddHttpClient<IExerciseApiService, ExerciseApiService>();
+builder.Services.AddHttpClient<IExerciseApiService, ExerciseApiService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(5);
+});
 builder.Services.AddScoped<IExerciseRepository, ExerciseRepository>();
 
 // Add ASP.NET Core Identity
@@ -76,12 +94,15 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// CORS — allow React on localhost:5173 (Vite default) or localhost:3000
+// CORS — allow React origins from config/env; defaults for local dev
+var corsOrigins = builder.Configuration["CORS_ORIGINS"] ?? "http://localhost:5173,http://localhost:5174,http://localhost:3000";
+var origins = corsOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://localhost:3000")
+        policy.WithOrigins(origins)
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
@@ -96,7 +117,6 @@ if (app.Environment.IsDevelopment())
     // app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
 app.UseCors("AllowReact");
 app.UseAuthentication();
 app.UseAuthorization();
