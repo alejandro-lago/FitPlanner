@@ -1,4 +1,4 @@
-# Proyecto-UDAW · Gestor de Rutinas de Entrenamiento
+# FitPlanner · Gestor de Rutinas de Entrenamiento
 
 ![Login Section](img/Login.png)
 
@@ -35,7 +35,7 @@
 
 ## Sobre el proyecto
 
-**Proyecto-UDAW** es una aplicación de fitness full-stack en la que los usuarios pueden registrarse, consultar un catálogo de ejercicios y organizarlos en rutinas personalizadas que después se planifican en un calendario semanal.
+**FitPlanner** es una aplicación de fitness full-stack en la que los usuarios pueden registrarse, consultar un catálogo de ejercicios y organizarlos en rutinas personalizadas que después se planifican en un calendario semanal.
 
 El backend es una API REST construida con **ASP.NET Core** y **Entity Framework Core** sobre **PostgreSQL**, protegida con autenticación **JWT** y **ASP.NET Core Identity**. El frontend es una aplicación de página única en **React** servida por **Nginx**, que además redirige las peticiones a `/api` hacia el backend.
 
